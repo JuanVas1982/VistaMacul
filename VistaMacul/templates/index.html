@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VistaMacul - El Mercado de tu Edificio</title>
+    
+    <!-- Tailwind CSS with Forms and Container Queries -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#001e40",
+                        "primary-container": "#003366",
+                        "on-primary-container": "#a7c8ff",
+                        secondary: "#ff7a00",
+                        "secondary-container": "#ff7a00",
+                        background: "#f8fafc",
+                        surface: "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f1f5f9",
+                        "surface-container": "#e2e8f0",
+                        "surface-container-high": "#cbd5e1",
+                        "on-surface": "#0f172a",
+                        "on-surface-variant": "#475569",
+                        outline: "#94a3b8",
+                        "outline-variant": "#cbd5e1",
+                        error: "#ef4444"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        lg: "0.75rem",
+                        xl: "1rem",
+                        "2xl": "1.25rem",
+                        "3xl": "1.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        base: "4px",
+                        xs: "8px",
+                        sm: "12px",
+                        md: "16px",
+                        lg: "24px",
+                        xl: "32px",
+                        "margin-mobile": "16px"
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Custom Style Sheet -->
+    <link href="/static/css/style.css" rel="stylesheet">
+    
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-24 md:pb-8 flex flex-col font-sans">
+
+    <!-- Header / TopAppBar -->
+    <header class="w-full sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm transition-all duration-300">
+        <div class="flex items-center justify-between px-6 h-16 w-full max-w-7xl mx-auto">
+            
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <a href="/" class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-white shadow-md shadow-primary/20 hover:opacity-90 active:scale-95 transition-all">
+                    <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">apartment</span>
+                </a>
+                <div class="flex flex-col">
+                    <h1 class="font-extrabold text-lg text-primary tracking-tight leading-none">VistaMacul</h1>
+                    <span class="text-[10px] text-secondary font-semibold uppercase tracking-wider mt-0.5">Mercado Vecinal</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Search Bar -->
+            <div class="hidden md:flex flex-1 max-w-md mx-8">
+                <div class="relative w-full">
+                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+                    <input class="search-input w-full h-11 pl-11 pr-4 rounded-xl border border-outline-variant/40 bg-surface-container-low text-sm focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none" placeholder="Buscar pan casero, clases, ropa..." type="text">
+                </div>
+            </div>
+            
+            <!-- CTAs -->
+            <div class="flex items-center gap-3">
+                <button class="hidden md:flex items-center gap-2 bg-primary text-white hover:bg-primary-container px-5 py-2.5 rounded-xl text-sm font-semibold transition-all active:scale-95 shadow-md shadow-primary/10" onclick="handlePublishClick()">
+                    <span class="material-symbols-outlined text-[20px]">add_circle</span>
+                    Ofrecer Algo
+                </button>
+                
+                <!-- Dynamic profile header block -->
+                <div id="header-user-section" class="flex items-center gap-2">
+                    <!-- Loading skeleton -->
+                    <div class="w-24 h-9 bg-slate-100 rounded-xl animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Search Bar (Only visible on Mobile) -->
+    <div class="px-margin-mobile pt-4 md:hidden">
+        <div class="relative w-full">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+            <input class="search-input w-full h-11 pl-11 pr-4 rounded-xl border border-outline-variant/40 bg-surface text-sm focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none shadow-sm" placeholder="Buscar productos y servicios..." type="text">
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-margin-mobile md:px-6 pt-4 space-y-8 flex-grow">
+        
+        <!-- Bento Hero Banner -->
+        <section class="relative w-full rounded-3xl overflow-hidden shadow-xl premium-shadow">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 to-primary-container opacity-95 z-10"></div>
+            
+            <!-- Decorative circle backgrounds -->
+            <div class="absolute -right-24 -bottom-24 w-80 h-80 bg-secondary/15 rounded-full blur-3xl z-0"></div>
+            <div class="absolute left-1/3 -top-24 w-64 h-64 bg-primary-container/20 rounded-full blur-2xl z-0"></div>
+            
+            <!-- Graphic background pattern -->
+            <div class="absolute right-0 top-0 w-full md:w-1/2 h-full opacity-35 md:opacity-60 z-0">
+                <div class="w-full h-full bg-[radial-gradient(#ff7a00_1.5px,transparent_1.5px)] [background-size:24px_24px]"></div>
+            </div>
+            
+            <div class="relative z-20 flex flex-col md:flex-row items-center justify-between min-h-[14rem] md:min-h-[16rem] p-8 md:p-12 text-white">
+                <div class="space-y-4 max-w-xl text-center md:text-left">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/20 text-secondary text-xs font-bold uppercase tracking-wider">
+                        <span class="material-symbols-outlined text-[14px]">local_fire_department</span>
+                        Comunidad Conectada
+                    </div>
+                    <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight">El Mercado de tu Edificio</h2>
+                    <p class="text-sm md:text-base text-slate-300 font-medium max-w-md">
+                        Encuentra delicias caseras, servicios de confianza y artículos a solo unos pisos de distancia. Sin envíos costosos ni comisiones.
+                    </p>
+                </div>
+                
+                <div class="mt-6 md:mt-0 flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                    <button class="bg-secondary text-white hover:bg-secondary/90 px-6 py-3.5 rounded-2xl font-bold text-sm text-center active:scale-95 transition-all shadow-lg shadow-secondary/20 flex items-center justify-center gap-2" onclick="handlePublishClick()">
+                        <span class="material-symbols-outlined text-[20px]">sell</span>
+                        ¡Quiero Ofrecer Algo!
+                    </button>
+                    <a href="#explorar" class="border border-white/30 bg-white/10 hover:bg-white/20 px-6 py-3.5 rounded-2xl font-bold text-sm text-center active:scale-95 transition-all flex items-center justify-center gap-1">
+                        Explorar
+                        <span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Slider Section -->
+        <section class="space-y-4" id="explorar">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-bold text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[22px] text-secondary">grid_view</span>
+                    Categorías de Interés
+                </h3>
+            </div>
+            
+            <div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2">
+                <!-- Category Pill: Todos -->
+                <button class="category-pill flex items-center gap-2 bg-primary-container text-on-primary-container px-5 py-3 rounded-full border border-primary transition-all active:scale-95 whitespace-nowrap text-sm font-semibold shadow-sm" data-category="Todos">
+                    <span class="material-symbols-outlined text-[20px]">list</span>
+                    <span>Todos</span>
+                </button>
+                <!-- Category Pill: Comida -->
+                <button class="category-pill flex items-center gap-2 bg-surface-container-lowest text-on-surface px-5 py-3 rounded-full border border-outline-variant/40 hover:bg-surface-container-low transition-all active:scale-95 whitespace-nowrap text-sm font-semibold" data-category="Comida">
+                    <span class="material-symbols-outlined text-[20px] text-secondary">restaurant</span>
+                    <span>Alimentos y Comida</span>
+                </button>
+                <!-- Category Pill: Servicios -->
+                <button class="category-pill flex items-center gap-2 bg-surface-container-lowest text-on-surface px-5 py-3 rounded-full border border-outline-variant/40 hover:bg-surface-container-low transition-all active:scale-95 whitespace-nowrap text-sm font-semibold" data-category="Servicios">
+                    <span class="material-symbols-outlined text-[20px] text-primary">hail</span>
+                    <span>Servicios Profesionales</span>
+                </button>
+                <!-- Category Pill: Tecnología -->
+                <button class="category-pill flex items-center gap-2 bg-surface-container-lowest text-on-surface px-5 py-3 rounded-full border border-outline-variant/40 hover:bg-surface-container-low transition-all active:scale-95 whitespace-nowrap text-sm font-semibold" data-category="Tecnología">
+                    <span class="material-symbols-outlined text-[20px] text-primary">smartphone</span>
+                    <span>Tecnología y Gadgets</span>
+                </button>
+                <!-- Category Pill: Hogar -->
+                <button class="category-pill flex items-center gap-2 bg-surface-container-lowest text-on-surface px-5 py-3 rounded-full border border-outline-variant/40 hover:bg-surface-container-low transition-all active:scale-95 whitespace-nowrap text-sm font-semibold" data-category="Hogar">
+                    <span class="material-symbols-outlined text-[20px] text-primary">chair</span>
+                    <span>Hogar y Decoración</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Product Grid Section -->
+        <section class="space-y-5 pb-12">
+            <div class="flex items-center justify-between border-b border-outline-variant/20 pb-3">
+                <h3 class="text-xl font-bold text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[22px] text-secondary">auto_awesome</span>
+                    Explorar Vitrina
+                </h3>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-on-surface-variant font-semibold bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant/20 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Precios Directos
+                    </span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="listings-grid">
+                <!-- Populated dynamically by app.js -->
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Bottom Navigation Bar (Visible only on Mobile) -->
+    <nav class="fixed bottom-0 left-0 w-full z-40 flex justify-around items-center px-4 py-2 pb-safe bg-surface border-t border-outline-variant/30 shadow-[0_-2px_12px_rgba(0,30,64,0.06)] md:hidden">
+        <a class="flex flex-col items-center justify-center text-primary bg-primary-container/30 rounded-2xl px-5 py-1.5 transition-all active:scale-90" href="#" id="nav-btn-home">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+            <span class="text-[10px] font-bold mt-0.5">Inicio</span>
+        </a>
+        <button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low rounded-2xl px-5 py-1.5 transition-all active:scale-90" onclick="handlePublishClick()">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span class="text-[10px] font-bold mt-0.5">Ofrecer</span>
+        </button>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low rounded-2xl px-5 py-1.5 transition-all active:scale-90" href="#explorar">
+            <span class="material-symbols-outlined">explore</span>
+            <span class="text-[10px] font-bold mt-0.5">Explorar</span>
+        </a>
+    </nav>
+
+    <!-- FLOATING ACTION BUTTON (Mobile Contextual for Selling) -->
+    <button class="fixed bottom-20 right-4 w-14 h-14 bg-secondary text-white rounded-full shadow-2xl flex items-center justify-center z-30 active:scale-90 transition-all hover:scale-105 md:hidden" onclick="handlePublishClick()">
+        <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">sell</span>
+    </button>
+
+    <!-- ============================================== -->
+    <!-- MODAL 1: PUBLICAR PRODUCTO/SERVICIO (WIZARD) -->
+    <!-- ============================================== -->
+    <div class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 animate-fade-in" id="publish-modal">
+        <div class="modal-panel bg-white w-full max-w-xl rounded-3xl overflow-hidden shadow-2xl flex flex-col relative max-h-[90vh]">
+            
+            <!-- Success Overlay inside the modal -->
+            <div class="absolute inset-0 bg-white z-50 hidden flex-col items-center justify-center text-center p-8 space-y-4" id="publish-success-overlay">
+                <div class="checkmark-wrapper">
+                    <div class="checkmark">
+                        <svg class="checkmark-svg" viewBox="0 0 52 52">
+                            <circle class="checkmark-circle" cx="26" cy="26" r="25"/>
+                            <path class="checkmark-check" d="M14.1 27.2l7.1 7.2 16.7-16.8" fill="none"/>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="text-xl font-extrabold text-primary pt-2">¡Oferta Publicada con Éxito!</h3>
+                <p class="text-on-surface-variant text-sm font-medium max-w-xs">Tu producto o servicio ya está visible para todos los vecinos en la vitrina comunitaria.</p>
+            </div>
+            
+            <!-- Header -->
+            <div class="px-6 py-5 border-b border-outline-variant/30 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">rocket_launch</span>
+                    <h2 class="text-lg font-bold text-primary">Publicar en la Vitrina</h2>
+                </div>
+                <button class="text-on-surface-variant hover:bg-surface-container p-1 rounded-full" data-close-modal>
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+
+            <!-- Steps Indicator -->
+            <div class="px-8 py-4 bg-slate-50 border-b border-outline-variant/10 flex justify-center items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold" id="step-1-indicator">1</div>
+                    <span class="text-xs font-semibold text-primary">Tu Oferta</span>
+                </div>
+                <div class="w-8 h-0.5 bg-outline-variant"></div>
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center text-xs font-bold" id="step-2-indicator">2</div>
+                    <span class="text-xs font-semibold text-on-surface-variant">Confirmar</span>
+                </div>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto p-6 md:p-8">
+                <form id="publish-form" class="space-y-6" enctype="multipart/form-data">
+                    
+                    <!-- STEP 1: PRODUCT INFO -->
+                    <div id="step-1-content" class="space-y-5">
+                        
+                        <!-- Listing Type (Product vs Service) -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-primary uppercase tracking-wider">¿Qué deseas ofrecer?</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="flex items-center justify-center gap-2 p-3.5 border border-outline-variant/50 rounded-xl cursor-pointer hover:bg-slate-50 transition-all font-semibold text-sm">
+                                    <input type="radio" name="listing-type" value="producto" checked class="text-primary focus:ring-primary border-outline">
+                                    <span class="material-symbols-outlined text-[20px] text-primary">shopping_bag</span>
+                                    Un Producto
+                                </label>
+                                <label class="flex items-center justify-center gap-2 p-3.5 border border-outline-variant/50 rounded-xl cursor-pointer hover:bg-slate-50 transition-all font-semibold text-sm">
+                                    <input type="radio" name="listing-type" value="servicio" class="text-primary focus:ring-primary border-outline">
+                                    <span class="material-symbols-outlined text-[20px] text-secondary">construction</span>
+                                    Un Servicio
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Product Title -->
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-bold text-primary uppercase tracking-wider" for="product-name">Nombre de la oferta *</label>
+                            <input class="w-full h-11 px-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm placeholder:text-slate-400" id="product-name" placeholder="Ej: Queque de limón casero, Clases de inglés..." type="text">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Category Dropdown -->
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-primary uppercase tracking-wider" for="category">Categoría *</label>
+                                <select class="w-full h-11 px-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm" id="category">
+                                    <option value="" disabled selected>Selecciona una opción</option>
+                                    <option value="Comida">Alimentos y Comida</option>
+                                    <option value="Servicios">Servicios Profesionales</option>
+                                    <option value="Tecnología">Tecnología y Gadgets</option>
+                                    <option value="Hogar">Hogar y Decoración</option>
+                                </select>
+                            </div>
+                            <!-- Price -->
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-primary uppercase tracking-wider" for="price">Precio (opcional)</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-500 font-bold">$</span>
+                                    <input class="w-full h-11 pl-8 pr-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm placeholder:text-slate-400" id="price" placeholder="0 (Dejar en blanco para acordar)" type="number">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-bold text-primary uppercase tracking-wider" for="description">Descripción</label>
+                            <textarea class="w-full p-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm placeholder:text-slate-400 resize-none" id="description" placeholder="Describe los detalles de lo que ofreces, disponibilidad, ingredientes..." rows="3"></textarea>
+                        </div>
+
+                        <!-- Photo upload slot -->
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-bold text-primary uppercase tracking-wider">Foto de la Oferta</label>
+                            
+                            <div id="photo-upload-slot" class="aspect-[4/2] border-2 border-dashed border-outline-variant rounded-2xl flex flex-col items-center justify-center bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer relative group">
+                                <input type="file" id="photo-upload" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer z-10">
+                                <span class="material-symbols-outlined text-[28px] text-slate-400 group-hover:text-primary group-hover:scale-105 transition-all mb-1">add_a_photo</span>
+                                <span class="text-xs font-semibold text-slate-600">Haz clic para subir una foto</span>
+                                <span class="text-[10px] text-slate-400 mt-0.5">Formatos recomendados: PNG, JPG</span>
+                            </div>
+                            
+                            <div id="photo-preview-container" class="hidden w-full">
+                                <!-- Previews here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: CONFIRMATION & PROFILE DISPLAY -->
+                    <div id="step-2-content" class="space-y-5 hidden">
+                        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-100 text-primary flex gap-3 items-start">
+                            <span class="material-symbols-outlined text-secondary">verified_user</span>
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-xs">Información de Perfil Validada</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Tu producto se publicará asociado a los datos de tu cuenta de vecino registrada. Esto garantiza la seguridad y confianza de la comunidad.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Info Card -->
+                        <div class="p-6 rounded-2xl border border-outline-variant/40 bg-slate-50 space-y-4">
+                            <h3 class="text-xs font-bold text-primary uppercase tracking-wider">Publicarás como:</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <span class="block text-[10px] font-semibold text-slate-400 uppercase">Vecino</span>
+                                    <span class="text-sm font-bold text-primary" id="confirm-seller-name">Cargando...</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] font-semibold text-slate-400 uppercase">Ubicación</span>
+                                    <span class="text-sm font-bold text-primary" id="confirm-seller-apt">Cargando...</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="block text-[10px] font-semibold text-slate-400 uppercase">Contacto Vecinal</span>
+                                    <span class="text-sm font-bold text-primary" id="confirm-seller-contact">Cargando...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </form>
+            </div>
+
+            <!-- Footer Buttons -->
+            <div class="px-6 py-5 border-t border-outline-variant/30 bg-slate-50 flex items-center justify-between">
+                <!-- Left aligned -->
+                <div>
+                    <button class="hidden flex items-center gap-1.5 px-4 h-11 text-xs font-bold text-slate-600 hover:bg-surface-container rounded-xl transition-all" id="wizard-prev" type="button">
+                        <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                        Atrás
+                    </button>
+                </div>
+                <!-- Right aligned -->
+                <div class="flex gap-2">
+                    <button class="bg-primary text-white hover:bg-primary-container px-6 h-11 rounded-xl text-xs font-bold transition-all active:scale-95 flex items-center justify-center gap-1" id="wizard-next" type="button">
+                        Siguiente
+                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    </button>
+                    <button class="hidden bg-secondary text-white hover:brightness-110 px-6 h-11 rounded-xl text-xs font-bold transition-all active:scale-95 flex items-center justify-center gap-1" id="wizard-submit" type="submit" form="publish-form">
+                        Confirmar y Publicar
+                        <span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- MODAL 2: DETALLES DE PRODUCTO (BOTTOM SHEET style) -->
+    <!-- ============================================== -->
+    <div class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 animate-fade-in" id="details-modal">
+        <div class="modal-panel bg-white w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl flex flex-col relative max-h-[85vh]">
+            
+            <!-- Close Button -->
+            <button class="absolute top-4 right-4 z-10 bg-black/60 hover:bg-black text-white p-2 rounded-full active:scale-95 transition-transform" data-close-modal>
+                <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+            
+            <!-- Scrollable details container -->
+            <div class="flex-grow overflow-y-auto">
+                <!-- Large Image -->
+                <div class="aspect-video w-full bg-slate-100 relative">
+                    <img id="detail-image" class="w-full h-full object-cover" src="/static/img/default-product.svg">
+                </div>
+                
+                <div class="p-6 space-y-6">
+                    <!-- Title & Badges -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-start gap-2">
+                            <span id="detail-type-badge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-primary-container text-on-primary-container">Producto</span>
+                            
+                            <!-- Delete button shown conditionally by JS if user owns the listing -->
+                            <button id="detail-delete-btn" class="hidden text-error hover:bg-red-50 p-2 rounded-full active:scale-90 transition-all items-center gap-1 border border-red-200" title="Dar de baja producto">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                                <span class="text-xs font-bold pr-1">Dar de Baja</span>
+                            </button>
+                        </div>
+                        <h2 id="detail-title" class="text-xl md:text-2xl font-extrabold text-primary leading-tight">Cargando Título...</h2>
+                        <div class="flex justify-between items-baseline pt-1">
+                            <span id="detail-price" class="text-2xl font-black text-secondary">$0</span>
+                            <span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2 py-1 rounded border border-emerald-100 flex items-center gap-1">
+                                <span class="w-1 h-1 rounded-full bg-emerald-500"></span>
+                                Disponible
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Seller Card Info -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-outline-variant/30 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm border border-primary/20">
+                            <span class="material-symbols-outlined">person</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Ofrecido por vecino(a):</p>
+                            <h4 id="detail-seller-name" class="font-bold text-sm text-primary truncate">Vecino</h4>
+                            <p id="detail-seller-apt" class="text-xs text-on-surface-variant font-medium">Depto 000</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="flex text-amber-500 text-sm justify-end">
+                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            </div>
+                            <span class="text-[10px] text-slate-400 font-semibold">(5.0/5 Confianza)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-bold text-primary uppercase tracking-wider">Descripción detallada</h3>
+                        <p id="detail-desc" class="text-sm text-on-surface-variant leading-relaxed">
+                            Cargando descripción...
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom CTA Action Bar -->
+            <div class="px-6 py-4 border-t border-outline-variant/30 bg-slate-50 flex gap-3">
+                <button class="flex-1 h-12 flex items-center justify-center gap-2 border border-outline-variant hover:bg-slate-100 text-on-surface font-bold text-sm rounded-xl transition-all" data-close-modal>
+                    Cerrar
+                </button>
+                <button class="flex-[1.5] h-12 flex items-center justify-center bg-secondary hover:brightness-110 text-white font-bold text-sm rounded-xl shadow-lg shadow-secondary/10 transition-all active:scale-95 gap-2" onclick="contactSellerFromDetails()">
+                    <span class="material-symbols-outlined text-[20px]">chat</span>
+                    Contactar Vecino
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- MODAL 3: ME INTERESA (INQUIRY / INTEREST FORM) -->
+    <!-- ============================================== -->
+    <div class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 animate-fade-in" id="inquiry-modal">
+        <div class="modal-panel bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl flex flex-col relative max-h-[85vh]">
+            
+            <!-- Success Overlay inside the modal -->
+            <div class="absolute inset-0 bg-white z-50 hidden flex-col items-center justify-center text-center p-8 space-y-4" id="inquiry-success-overlay">
+                <div class="checkmark-wrapper">
+                    <div class="checkmark">
+                        <svg class="checkmark-svg" viewBox="0 0 52 52">
+                            <circle class="checkmark-circle" cx="26" cy="26" r="25"/>
+                            <path class="checkmark-check" d="M14.1 27.2l7.1 7.2 16.7-16.8" fill="none"/>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="text-xl font-extrabold text-primary pt-2">¡Mensaje Enviado!</h3>
+                <p class="text-on-surface-variant text-sm font-medium max-w-xs">Hemos registrado tu interés. Te conectarás con tu vecino de inmediato.</p>
+            </div>
+            
+            <!-- Header -->
+            <div class="px-6 py-5 border-b border-outline-variant/30 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">chat</span>
+                    <h2 class="text-lg font-bold text-primary">Contactar Vecino</h2>
+                </div>
+                <button class="text-on-surface-variant hover:bg-surface-container p-1 rounded-full" data-close-modal>
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="flex-grow overflow-y-auto p-6 space-y-5">
+                <!-- Small Reference card of the product -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-outline-variant/30 flex gap-3 items-center">
+                    <div class="flex-1">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Estás consultando por:</p>
+                        <h4 id="inquiry-product-title" class="font-bold text-sm text-primary truncate">Producto</h4>
+                        <p id="inquiry-seller-name" class="text-xs text-on-surface-variant truncate">Vecino (Depto 000)</p>
+                    </div>
+                </div>
+
+                <form id="inquiry-form" class="space-y-4">
+                    <input type="hidden" id="inquiry-listing-id">
+                    
+                    <!-- Buyer Name -->
+                    <div class="space-y-1">
+                        <label class="block text-[11px] font-bold text-primary uppercase tracking-wider" for="buyer-name">Tu Nombre *</label>
+                        <input class="w-full h-11 px-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm" id="buyer-name" placeholder="Ej: Carlos Gómez" type="text" required>
+                    </div>
+                    
+                    <!-- Buyer Apartment -->
+                    <div class="space-y-1">
+                        <label class="block text-[11px] font-bold text-primary uppercase tracking-wider" for="buyer-apt">Tu Departamento *</label>
+                        <input class="w-full h-11 px-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm" id="buyer-apt" placeholder="Ej: Depto 504 o Torre B-101" type="text" required>
+                    </div>
+                    
+                    <!-- Buyer contact phone/email -->
+                    <div class="space-y-1">
+                        <label class="block text-[11px] font-bold text-primary uppercase tracking-wider" for="buyer-contact">Tu Celular o Email de contacto *</label>
+                        <input class="w-full h-11 px-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm" id="buyer-contact" placeholder="Ej: +56999887766 o carlos@gmail.com" type="text" required>
+                    </div>
+                    
+                    <!-- Friendly Custom message -->
+                    <div class="space-y-1">
+                        <label class="block text-[11px] font-bold text-primary uppercase tracking-wider" for="buyer-msg">Mensaje para tu vecino *</label>
+                        <textarea class="w-full p-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm placeholder:text-slate-400 resize-none" id="buyer-msg" rows="3" required></textarea>
+                    </div>
+                    
+                    <button class="w-full h-12 bg-secondary hover:brightness-110 text-white font-bold text-sm rounded-xl shadow-lg shadow-secondary/10 transition-all active:scale-95 flex items-center justify-center gap-2 mt-2" type="submit">
+                        Enviar Mensaje
+                        <span class="material-symbols-outlined text-[18px]">send</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- MODAL 4: REGISTRO / INICIO DE SESIÓN -->
+    <!-- ============================================== -->
+    <div class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 animate-fade-in" id="auth-modal">
+        <div class="modal-panel bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl flex flex-col relative max-h-[90vh]">
+            
+            <!-- Success Overlay -->
+            <div class="absolute inset-0 bg-white z-50 hidden flex-col items-center justify-center text-center p-8 space-y-4" id="auth-success-overlay">
+                <div class="checkmark-wrapper">
+                    <div class="checkmark">
+                        <svg class="checkmark-svg" viewBox="0 0 52 52">
+                            <circle class="checkmark-circle" cx="26" cy="26" r="25"/>
+                            <path class="checkmark-check" d="M14.1 27.2l7.1 7.2 16.7-16.8" fill="none"/>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="text-xl font-extrabold text-primary pt-2" id="auth-success-title">¡Sesión Iniciada!</h3>
+                <p class="text-on-surface-variant text-sm font-medium" id="auth-success-desc">Ya tienes permisos para publicar productos y servicios en tu edificio.</p>
+            </div>
+
+            <!-- Header -->
+            <div class="px-6 py-5 border-b border-outline-variant/30 flex items-center justify-between bg-slate-50">
+                <h2 class="text-lg font-bold text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">vpn_key</span>
+                    Identificación Vecinal
+                </h2>
+                <button class="text-on-surface-variant hover:bg-surface-container p-1 rounded-full" data-close-modal>
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="grid grid-cols-2 border-b border-outline-variant/20 bg-slate-50 text-center font-bold text-xs">
+                <button id="tab-login" class="py-4 border-b-2 border-primary text-primary transition-all">Iniciar Sesión</button>
+                <button id="tab-register" class="py-4 border-b-2 border-transparent text-slate-400 transition-all">Registrarse</button>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="flex-grow overflow-y-auto p-6">
+                <!-- Helper message -->
+                <p class="text-[11px] text-slate-500 mb-4 bg-amber-50 border border-amber-100 p-2.5 rounded-xl flex items-start gap-1.5 leading-normal">
+                    <span class="material-symbols-outlined text-[16px] text-secondary">info</span>
+                    Para publicar ofertas o eliminarlas debes estar registrado. Los visitantes no identificados solo podrán ver la vitrina.
+                </p>
+
+                <!-- FORM A: LOGIN -->
+                <form id="login-form" class="space-y-4">
+                    <div class="space-y-1">
+                        <label class="block text-[10px] font-bold text-primary uppercase tracking-wider" for="login-email">Correo electrónico *</label>
+                        <input class="w-full h-11 px-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm" id="login-email" placeholder="ejemplo@email.com" type="email" required>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-[10px] font-bold text-primary uppercase tracking-wider" for="login-password">Contraseña *</label>
+                        <input class="w-full h-11 px-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm" id="login-password" placeholder="Tu contraseña" type="password" required>
+                    </div>
+                    
+                    <button class="w-full h-11 bg-primary hover:bg-primary-container text-white font-bold text-sm rounded-xl shadow-md active:scale-95 transition-all mt-4 flex items-center justify-center gap-1" type="submit">
+                        Iniciar Sesión
+                        <span class="material-symbols-outlined text-[18px]">login</span>
+                    </button>
+                </form>
+
+                <!-- FORM B: REGISTER (hidden by default) -->
+                <form id="register-form" class="space-y-4 hidden">
+                    <div class="space-y-1">
+                        <label class="block text-[10px] font-bold text-primary uppercase tracking-wider" for="reg-name">Nombre completo *</label>
+                        <input class="w-full h-11 px-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm" id="reg-name" placeholder="Ej: Elena Ruiz" type="text" required>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-[10px] font-bold text-primary uppercase tracking-wider" for="reg-email">Correo electrónico *</label>
+                        <input class="w-full h-11 px-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm" id="reg-email" placeholder="elena@email.com" type="email" required>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-[10px] font-bold text-primary uppercase tracking-wider" for="reg-password">Contraseña (Mín. 4 caracteres) *</label>
+                        <input class="w-full h-11 px-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm" id="reg-password" placeholder="Crea tu contraseña" type="password" required>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <label class="block text-[10px] font-bold text-primary uppercase tracking-wider" for="reg-apt">Departamento *</label>
+                            <input class="w-full h-11 px-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm" id="reg-apt" placeholder="Ej: 704" type="text" required>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-[10px] font-bold text-primary uppercase tracking-wider" for="reg-contact">WhatsApp / Celular *</label>
+                            <input class="w-full h-11 px-4 border border-outline-variant/60 bg-slate-50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm" id="reg-contact" placeholder="Ej: +56987654321" type="text" required>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full h-11 bg-secondary hover:brightness-110 text-white font-bold text-sm rounded-xl shadow-md active:scale-95 transition-all mt-4 flex items-center justify-center gap-1" type="submit">
+                        Registrarme
+                        <span class="material-symbols-outlined text-[18px]">person_add</span>
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Quick Test User Seed Hint 
+            <div class="px-6 py-4 border-t border-outline-variant/20 bg-slate-50 text-center">
+                <p class="text-[10px] text-slate-400 font-medium leading-normal">
+                    💡 <strong>Prueba rápida:</strong> Inicia sesión con el correo <code>fundador@vistamacul.com</code> y contraseña <code>admin</code> para probar la eliminación de los productos mock iniciales.
+                </p>
+            </div>
+            -->
+        </div>
+    </div>
+
+    <!-- Main Client Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
